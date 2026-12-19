@@ -1,0 +1,12 @@
+{
+  "name": "structured-data-check",
+  "version": "1.0.0",
+  "description": "Check website JSON-LD against Google rich result properties.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:roled-uk/structured-data-check",
+  "bin": { "structured-data-check": "bin/structured-data-check.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "files": ["bin/", "src/", "LICENSE", "SECURITY.md"]
+}
