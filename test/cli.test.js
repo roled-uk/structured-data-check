@@ -81,7 +81,7 @@ test('JSON output is exactly one document, including notices, skips and all find
 
 test('text report includes item location, findings, skips, counts and top codes', () => {
   const text = report(result(1));
-  for (const expected of ['Person (JSON-LD block 2, HTML line 3)', 'error [example-code] Example finding.', 'Skipped https://example.com/skip: HTTP 404', '1 pages checked', '1 with structured data', 'Items by type: Person 1', 'Top codes: example-code 1', 'Notice: Example notice.']) assert.ok(text.includes(expected), expected);
+  for (const expected of ['Person (JSON-LD block 2, HTML line 3)', 'error [example-code] Example finding.', 'Skipped https://example.com/skip: HTTP 404', '1 page checked', '1 with structured data', 'Items by type: Person 1', 'Top codes: example-code 1', 'Notice: Example notice.']) assert.ok(text.includes(expected), expected);
   assert.match(report(result()), /No findings\./);
 });
 

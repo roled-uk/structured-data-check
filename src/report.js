@@ -17,9 +17,10 @@ export function report(result, colour = false) {
   result.findings.forEach(finding);
   for (const notice of result.notices) lines.push(`Notice: ${notice}`);
   const s = result.summary;
-  lines.push('', `Site summary: ${s.pagesChecked} pages checked; ${s.pagesSkipped} skipped; ${s.pagesWithStructuredData} with structured data.`,
+  const n = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  lines.push('', `Site summary: ${n(s.pagesChecked, 'page')} checked; ${s.pagesSkipped} skipped; ${s.pagesWithStructuredData} with structured data.`,
     `Items by type: ${Object.entries(s.itemsByType).map(([type, count]) => `${type} ${count}`).join(', ') || 'none'}.`,
-    `${s.errors} errors; ${s.warnings} warnings; ${s.info} info notes.`,
+    `${n(s.errors, 'error')}; ${n(s.warnings, 'warning')}; ${n(s.info, 'info note')}.`,
     `Top codes: ${s.commonCodes.map(({ code, count }) => `${code} ${count}`).join(', ') || 'none'}.`);
   return lines.join('\n') + '\n';
 }
